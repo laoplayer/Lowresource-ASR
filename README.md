@@ -23,16 +23,41 @@ We focus on:
 - HuBERT representations for ASR
 - Different hidden layer representations
 
-## 4. Dataset
+## 4.Dataset Preparation
 
-- LibriSpeech (train-clean-100)
-- .flac audio files with .trans.txt transcripts
+This project uses the LibriSpeech open-source speech dataset. The repository does not include audio data by default, so you need to manually download and place it under the `data/` directory.
 
-Preprocessing:
-- Stereo to mono conversion
-- Waveform normalization
-- Character-level vocabulary construction
-- Padding and attention mask
+### 1. Download dataset archives
+
+Run the following commands in the project root directory to download all subsets:
+
+wget https://www.openslr.org/resources/12/train-clean-100.tar.gz  
+wget https://www.openslr.org/resources/12/dev-clean.tar.gz  
+wget https://www.openslr.org/resources/12/test-clean.tar.gz  
+
+### 2. Extract files into the `data` directory
+
+First, create the `data` directory, then extract all archives into it:
+
+mkdir -p data  
+tar -zxvf train-clean-100.tar.gz -C ./data  
+tar -zxvf dev-clean.tar.gz -C ./data  
+tar -zxvf test-clean.tar.gz -C ./data  
+
+### 3. Final directory structure
+
+After extraction, the project structure should look like this:
+
+LowResource-ASR/  
+├── data/  
+│   └── LibriSpeech/  
+│       ├── train-clean-100/  
+│       ├── dev-clean/  
+│       └── test-clean/  
+├── src/  
+├── train.py  
+├── requirements.txt  
+└── README.md  
 
 ## 5. Model Architecture
 
@@ -106,17 +131,6 @@ pip install -r requirements.txt
 Train model:
 python train.py
 
-## 13. Project Structure
-
-src/
-dataset.py
-model.py
-utils.py
-train.py
-requirements.txt
-README.md
-checkpoints/
-
-## 14. Conclusion
+## 13. Conclusion
 
 This project demonstrates that self-supervised speech representations (HuBERT) significantly improve low-resource ASR performance, and allows analysis of representation layers and training strategies.
