@@ -1,0 +1,11 @@
+checkpoints/
+data/
+*.pth
+*.ckpt
+*.bin
+*.pt
+*.zip
+*.tar
+*.gz
+__pycache__/
+logs/

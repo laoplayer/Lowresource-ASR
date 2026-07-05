@@ -1,0 +1,6 @@
+torch
+transformers
+jiwer
+soundfile
+editdistance
+numpy
